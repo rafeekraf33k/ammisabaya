@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ammi's Abaya</title>
+  <meta name="description" content="Choose an abaya, pick your size and order on WhatsApp.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="brand">Ammi's Abaya</p>
+      <h1>Choose your abaya. Order it on WhatsApp.</h1>
+      <a class="button" href="#abayas">See the abayas</a>
+    </div>
+    <img src="images/navy-teal-cuffs.webp" alt="" fetchpriority="high">
+  </header>
+
+  <main>
+    <section id="abayas">
+      <h2>The abayas</h2>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section class="steps">
+      <h2>How ordering works</h2>
+      <ol>
+        <li>Choose an abaya, your size and how many you want.</li>
+        <li>Fill in your name, phone number and address.</li>
+        <li>WhatsApp opens with your order written out. Press send, and we reply there.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p class="brand">Ammi's Abaya</p>
+    <p>Photos from <a href="https://www.pexels.com">Pexels</a></p>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-name">
+    <button class="close" type="button" id="close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <img id="dialog-image" alt="">
+    <form id="form">
+      <h2 id="dialog-name"></h2>
+      <p id="dialog-price"></p>
+      <fieldset>
+        <legend>Size (length in inches)</legend>
+        <div class="sizes" id="sizes"></div>
+      </fieldset>
+      <label>Quantity
+        <input name="quantity" type="number" min="1" max="20" value="1" required inputmode="numeric">
+      </label>
+      <label>Your name
+        <input name="name" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Enter your name" required>
+      </label>
+      <label>Phone number
+        <input name="phone" type="tel" autocomplete="tel" maxlength="25" pattern="\+?[0-9 \-]{7,24}" title="Digits only, with your country code, for example +971 50 123 4567" required>
+      </label>
+      <label>Delivery address
+        <textarea name="address" autocomplete="street-address" rows="2" maxlength="300" required></textarea>
+      </label>
+      <label>Note (optional)
+        <input name="note" maxlength="200">
+      </label>
+      <p class="total">Total <output id="total"></output></p>
+      <button class="button">Order on WhatsApp</button>
+      <p id="status" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="products.js"></script>
+  <script src="order.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
