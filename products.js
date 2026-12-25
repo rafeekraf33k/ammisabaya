@@ -1,6 +1,6 @@
 // Your shop settings. Edit this file to change the number, prices and abayas.
 const SHOP = {
-  whatsapp: "", // your number with country code, digits only, e.g. "971501234567"
+  whatsapp: "971554472282", // your number with country code, digits only, e.g. "971501234567"
   currency: "AED",
   sizes: ["52", "54", "56", "58", "60"],
 };

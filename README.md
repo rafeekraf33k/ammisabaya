@@ -4,6 +4,6 @@ A one-page abaya shop. Customers pick an abaya and size and fill in their detail
 
 Open `index.html` in a browser to see it. There is nothing to install or build.
 
-Before you go live, edit `products.js`: set your WhatsApp number and currency, and replace the example prices and Pexels stock photos with your own abayas.
+Your WhatsApp number, currency, sizes, prices and abayas are all in `products.js`. The prices and Pexels stock photos there are examples: replace them with your own.
 
 Check the order message with `node order.test.js`.
