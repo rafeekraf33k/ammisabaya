@@ -3,34 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ammi's Abaya</title>
-  <meta name="description" content="Choose an abaya, pick your size and order on WhatsApp.">
-  <link rel="icon" href="data:,">
+  <title>Ammi's Abaya: order abayas on WhatsApp</title>
+  <meta name="description" content="Choose your abayas, pick your size and order on WhatsApp.">
+  <meta property="og:title" content="Ammi's Abaya">
+  <meta property="og:description" content="Choose your abayas, pick your size and order on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ammisabaya.onrender.com/">
+  <meta property="og:image" content="https://ammisabaya.onrender.com/images/share.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231c1917' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23ca8a04' stroke-width='3' d='M8 26 16 6l8 20M11 19h10'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-text">
-      <p class="brand">Ammi's Abaya</p>
-      <h1>Choose your abaya. Order it on WhatsApp.</h1>
-      <a class="button" href="#abayas">See the abayas</a>
-    </div>
-    <img src="images/navy-teal-cuffs.webp" alt="" fetchpriority="high">
+  <header class="bar">
+    <a class="brand" href="#top">Ammi's Abaya</a>
+    <nav aria-label="Main">
+      <a href="#abayas">Abayas</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" id="open-bag">Bag (<span id="bag-count">0</span>)</button>
   </header>
 
   <main>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Choose your abaya. Order it on WhatsApp.</h1>
+        <a class="button" href="#abayas">See the abayas</a>
+      </div>
+      <img src="images/navy-teal-cuffs.webp" alt="" fetchpriority="high">
+    </div>
+
     <section id="abayas">
       <h2>The abayas</h2>
       <ul class="grid" id="grid"></ul>
     </section>
 
-    <section class="steps">
+    <section id="sizes" class="split">
+      <div>
+        <h2>Find your size</h2>
+        <p>An abaya's size is its length in inches, from the top of the shoulder to the hem.</p>
+        <p>Put on the shoes you will wear and stand straight. Ask someone to measure from the top of your shoulder down to where you want the hem to end, then choose the closest size.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Size (inches)</th><th scope="col">Length in cm</th></tr></thead>
+        <tbody id="size-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="split">
       <h2>How ordering works</h2>
       <ol>
-        <li>Choose an abaya, your size and how many you want.</li>
-        <li>Fill in your name, phone number and address.</li>
-        <li>WhatsApp opens with your order written out. Press send, and we reply there.</li>
+        <li>Open an abaya, choose your size and add it to your bag.</li>
+        <li>In your bag, fill in your name, phone number and address.</li>
+        <li>WhatsApp opens with your order written out. Press send, and we confirm delivery and payment with you there.</li>
       </ol>
+    </section>
+
+    <section id="contact" class="split">
+      <h2>Questions before you order?</h2>
+      <div>
+        <p>Ask us about sizes, delivery or payment.</p>
+        <a class="button chat" target="_blank">Chat on WhatsApp</a>
+      </div>
     </section>
   </main>
 
@@ -39,26 +73,46 @@
     <p>Photos from <a href="https://www.pexels.com">Pexels</a></p>
   </footer>
 
-  <dialog id="dialog" aria-labelledby="dialog-name">
-    <button class="close" type="button" id="close" aria-label="Close">
+  <dialog id="product" aria-labelledby="product-name" closedby="any">
+    <button class="close" type="button" aria-label="Close">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
     </button>
-    <img id="dialog-image" alt="">
-    <form id="form">
-      <h2 id="dialog-name"></h2>
-      <p id="dialog-price"></p>
+    <img id="product-image" alt="">
+    <form id="add">
+      <h2 id="product-name"></h2>
+      <p id="product-price" class="price"></p>
+      <p id="product-description"></p>
       <fieldset>
-        <legend>Size (length in inches)</legend>
-        <div class="sizes" id="sizes"></div>
+        <legend>Size (shoulder to hem, in inches)</legend>
+        <div class="size-options" id="size-options"></div>
       </fieldset>
       <label>Quantity
-        <input name="quantity" type="number" min="1" max="20" value="1" required inputmode="numeric">
+        <input name="quantity" type="number" min="1" value="1" required inputmode="numeric">
       </label>
+      <button class="button">Add to bag</button>
+    </form>
+  </dialog>
+
+  <dialog id="bag" aria-labelledby="bag-title" closedby="any">
+    <button class="close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <h2 id="bag-title" tabindex="-1">Your bag</h2>
+
+    <div id="bag-empty">
+      <p id="bag-message" role="status"></p>
+      <a class="button" href="#abayas">See the abayas</a>
+    </div>
+
+    <form id="checkout">
+      <ul id="bag-items"></ul>
+      <a href="#abayas">Add another abaya</a>
+      <p class="total">Total <output id="total"></output></p>
       <label>Your name
         <input name="name" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Enter your name" required>
       </label>
       <label>Phone number
-        <input name="phone" type="tel" autocomplete="tel" maxlength="25" pattern="\+?[0-9 \-]{7,24}" title="Digits only, with your country code, for example +971 50 123 4567" required>
+        <input name="phone" type="tel" autocomplete="tel" maxlength="25" pattern="\+?[0-9٠-٩ \(\)\-]{7,24}" title="Numbers only, for example +971 50 123 4567" required>
       </label>
       <label>Delivery address
         <textarea name="address" autocomplete="street-address" rows="2" maxlength="300" required></textarea>
@@ -66,11 +120,45 @@
       <label>Note (optional)
         <input name="note" maxlength="200">
       </label>
-      <p class="total">Total <output id="total"></output></p>
       <button class="button">Order on WhatsApp</button>
-      <p id="status" role="status"></p>
+      <p id="checkout-error" role="alert"></p>
+      <p class="small">Your details go into the WhatsApp message. This website does not keep them.</p>
     </form>
+
+    <div id="sent" tabindex="-1" hidden>
+      <p><strong>Press send in WhatsApp to finish your order.</strong> We only receive it once you do.</p>
+      <a class="button" id="sent-link" target="_blank">Open WhatsApp again</a>
+      <button class="plain" type="button" id="sent-done">I've sent it, empty my bag</button>
+      <button class="plain" type="button" id="sent-back">Change my order</button>
+    </div>
   </dialog>
+
+  <template id="card">
+    <li>
+      <a class="product">
+        <img loading="lazy" width="1000" height="1500">
+        <span class="name"></span>
+        <span class="price"></span>
+      </a>
+    </li>
+  </template>
+  <template id="size-option">
+    <label><input type="radio" name="size" required><span></span></label>
+  </template>
+  <template id="bag-row">
+    <li>
+      <img alt="" width="1000" height="1500">
+      <div>
+        <p class="name"></p>
+        <p class="size"></p>
+        <label>Quantity
+          <input type="number" min="1" required inputmode="numeric">
+        </label>
+        <button class="plain" type="button">Remove</button>
+      </div>
+      <p class="price"></p>
+    </li>
+  </template>
 
   <script src="products.js"></script>
   <script src="order.js"></script>
