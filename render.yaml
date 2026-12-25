@@ -1,0 +1,9 @@
+# Tells Render how to publish the store at ammisabaya.onrender.com.
+services:
+  - type: web
+    runtime: static
+    name: ammisabaya
+    branch: claude/youthful-dirac-8q0fpb
+    buildCommand: mkdir -p public && cp -r index.html style.css app.js order.js products.js fonts images public/
+    staticPublishPath: public
+    autoDeployTrigger: commit
