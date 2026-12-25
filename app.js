@@ -47,4 +47,5 @@ form.addEventListener("submit", (e) => {
     console.error(error);
     $("status").textContent = "Ordering is not open yet. Please check back soon.";
   }
+  $("status").scrollIntoView();
 });
