@@ -1,6 +1,6 @@
 import { SHOP } from "./settings.js";
 import { MAX_QUANTITY, addToBag, whatsappLink } from "./order.js";
-import { $, copy, getProducts, loadBag, money, saveBag, showCards, showPhoto } from "./store.js";
+import { $, copy, getProducts, loadBag, money, photo, saveBag, showCards } from "./store.js";
 
 const products = await getProducts();
 const product = products.find(({ id }) => id === new URLSearchParams(location.search).get("id"));
@@ -13,10 +13,10 @@ if (product) {
   $("ask").href = whatsappLink(SHOP.whatsapp, `Hello, I have a question about this abaya: ${product.name}\n${location.href}`);
 
   product.images.forEach((image, i) => {
-    const photo = new Image(1000, 1500);
-    photo.alt = i ? `${product.name}, photo ${i + 1}` : product.description;
-    showPhoto(photo, image);
-    $("gallery").append(photo);
+    const picture = new Image(1000, 1500);
+    picture.alt = i ? `${product.name}, photo ${i + 1}` : product.description;
+    picture.src = photo(image);
+    $("gallery").append(picture);
   });
 
   for (const size of SHOP.sizes) {

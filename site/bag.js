@@ -1,6 +1,6 @@
 import { SHOP } from "./settings.js";
 import { MAX_QUANTITY, orderText, whatsappLink } from "./order.js";
-import { $, copy, getProducts, loadBag, money, productLink, saveBag, showPhoto } from "./store.js";
+import { $, copy, getProducts, loadBag, money, photo, productLink, saveBag } from "./store.js";
 
 const products = await getProducts();
 const find = (id) => products.find((product) => product.id === id);
@@ -33,7 +33,7 @@ function showItems() {
     const row = copy("row");
     for (const link of row.querySelectorAll("a")) link.href = productLink(product);
     row.querySelector("a").setAttribute("aria-label", `See ${product.name}`);
-    showPhoto(row.querySelector("img"), product.images[0]);
+    row.querySelector("img").src = photo(product.images[0]);
     row.querySelector(".name").textContent = product.name;
     row.querySelector(".size").textContent = `Size ${item.size}`;
 

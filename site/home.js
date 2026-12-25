@@ -1,5 +1,5 @@
 import { SHOP } from "./settings.js";
-import { $, copy, getProducts, showCards, showPhoto } from "./store.js";
+import { $, copy, getProducts, photo, showCards } from "./store.js";
 
 const products = await getProducts();
 showCards("new", products.slice(0, 6));
@@ -14,7 +14,7 @@ for (const name of SHOP.collections) {
   const tile = copy("card");
   tile.querySelector("a").href = `shop.html?collection=${encodeURIComponent(name)}`;
   tile.querySelector("img").alt = "";
-  showPhoto(tile.querySelector("img"), cover.images[0]);
+  tile.querySelector("img").src = photo(cover.images[0]);
   tile.querySelector(".name").textContent = name;
   tile.querySelector(".price").remove();
   $("collections").append(tile);

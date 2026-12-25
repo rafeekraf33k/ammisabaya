@@ -1,6 +1,6 @@
 // The upload page. It saves abayas and photos straight to the shop's GitHub repository.
 import { SHOP } from "./settings.js";
-import { $, copy, money, showPhoto } from "./store.js";
+import { $, copy, money, photo } from "./store.js";
 
 const API = `https://api.github.com/repos/${SHOP.repository}/`;
 const form = $("abaya");
@@ -53,6 +53,15 @@ async function publish(message, change, photos = []) {
       if (![409, 422].includes(error.status) || attempt === 3) throw error;
     }
   }
+}
+
+// A new photo is on GitHub at once, and on the website when Render has published it again.
+function showPhoto(img, name) {
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = `https://raw.githubusercontent.com/${SHOP.repository}/refs/heads/${SHOP.branch}/site/${photo(name)}`;
+  };
+  img.src = photo(name);
 }
 
 // Makes a photo small enough for the web. Drawing it again also removes the place it was taken.
@@ -125,10 +134,10 @@ function fillForm(product) {
   for (const box of boxes("collections")) box.checked = product?.collections.includes(box.value) ?? false;
   for (const box of boxes("sizes")) box.checked = product?.sizes.includes(box.value) ?? true;
   for (const image of product?.images ?? []) {
-    const photo = new Image();
-    photo.alt = "";
-    showPhoto(photo, image);
-    $("previews").append(photo);
+    const preview = new Image();
+    preview.alt = "";
+    showPhoto(preview, image);
+    $("previews").append(preview);
   }
   $("photos-hint").textContent = product ? "(choose new ones only to replace these)" : "(the first one is the main photo)";
   $("form-title").textContent = product ? `Change “${product.name}”` : "Add an abaya";
@@ -156,7 +165,7 @@ function showList(products) {
         // shortcut: its photos stay in site/images, delete them by hand if the folder grows too large
         showList(await publish(`Remove ${product.name}`, (all) => all.filter(({ id }) => id !== product.id)));
         if (editing === product.id) fillForm();
-        return `“${product.name}” is removed. It leaves the shop within about 5 minutes.`;
+        return `“${product.name}” is removed. It leaves the shop in about a minute.`;
       });
     });
     return row;
@@ -175,11 +184,11 @@ async function open() {
 
 form.elements.photos.addEventListener("change", (e) => {
   $("previews").replaceChildren(...[...e.target.files].map((file) => {
-    const photo = new Image();
-    photo.alt = "";
-    photo.src = URL.createObjectURL(file);
-    photo.onload = () => URL.revokeObjectURL(photo.src);
-    return photo;
+    const preview = new Image();
+    preview.alt = "";
+    preview.src = URL.createObjectURL(file);
+    preview.onload = () => URL.revokeObjectURL(preview.src);
+    return preview;
   }));
 });
 
@@ -200,14 +209,14 @@ form.addEventListener("submit", (e) => {
     for (const [i, file] of files.entries()) {
       photos.push({ name: `${newId(details.name, [])}-${stamp}-${i + 1}.jpg`, content: await shrink(file) });
     }
-    if (photos.length) details.images = photos.map((photo) => photo.name);
+    if (photos.length) details.images = photos.map(({ name }) => name);
     showList(await publish(`${id ? "Change" : "Add"} ${details.name}`, (all) => {
       if (!id) return [{ id: newId(details.name, all), ...details }, ...all];
       if (!all.some((product) => product.id === id)) throw new Error("This abaya was removed from the shop in the meantime.");
       return all.map((product) => (product.id === id ? { ...product, ...details } : product));
     }, photos));
     fillForm();
-    return `“${details.name}” is saved. It shows in the shop within about 5 minutes.`;
+    return `“${details.name}” is saved. It shows in the shop in about a minute.`;
   });
 });
 

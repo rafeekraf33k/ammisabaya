@@ -6,7 +6,7 @@ The shop is live at https://ammisabaya.onrender.com. Render builds it from the `
 
 ## Adding abayas
 
-Open https://ammisabaya.onrender.com/upload.html and follow the steps to connect your phone or computer once. After that you can add, change and remove abayas there. Changes show in the shop within about 5 minutes.
+Open https://ammisabaya.onrender.com/upload.html and follow the steps to connect your phone or computer once. After that you can add, change and remove abayas there. Changes show in the shop in about a minute.
 
 The prices, sizes and photos that came with the shop are examples. The photos are free stock photos from Pexels, so replace them with your own abayas.
 
