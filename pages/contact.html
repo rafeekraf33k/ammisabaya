@@ -1,0 +1,20 @@
+<!-- Contact | Ask us about sizes, delivery or an order on WhatsApp. -->
+<section class="split">
+  <div class="text">
+    <h1>Contact</h1>
+    <p>We answer on WhatsApp. Write your message here, or open a chat straight away.</p>
+    <a class="button dark" href="{{chat}}" target="_blank">Chat on WhatsApp</a>
+    <p>Already ordered? Send your message from the same phone number, so we can find your order.</p>
+  </div>
+  <form id="contact">
+    <label>Your name
+      <input name="name" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Enter your name" required>
+    </label>
+    <label>Your message
+      <textarea name="message" rows="5" maxlength="600" required></textarea>
+    </label>
+    <button class="button">Send on WhatsApp</button>
+    <p id="contact-status" role="status"></p>
+  </form>
+</section>
+<script type="module" src="contact.js"></script>

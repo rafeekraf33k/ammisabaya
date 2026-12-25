@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{head}}
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ammisabaya.onrender.com/images/share.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231c1917' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23ca8a04' stroke-width='3' d='M8 26 16 6l8 20M11 19h10'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="store.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="bar">
+    <a class="brand" href="index.html">Ammi's Abaya</a>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="shop.html">All abayas</a>
+      {{collections}}
+      <form action="shop.html" role="search">
+        <input type="search" name="q" aria-label="Search abayas" placeholder="Search" required>
+      </form>
+    </nav>
+    <a class="bag-link" href="bag.html">Bag (<span id="bag-count">0</span>)</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="problem" class="problem" role="alert" hidden>The abayas can't load right now. Check your internet connection, then reload this page.</p>
+    <noscript><p class="problem">This shop needs JavaScript. You can also <a href="{{chat}}">order on WhatsApp</a>.</p></noscript>
+    {{content}}
+  </main>
+
+  <footer>
+    <div>
+      <p class="brand">Ammi's Abaya</p>
+      <p><a href="{{chat}}" target="_blank">Chat on WhatsApp</a></p>
+    </div>
+    <nav aria-label="Shop">
+      <h2>Shop</h2>
+      <a href="shop.html">All abayas</a>
+      {{collections}}
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <a href="size-guide.html">Size guide</a>
+      <a href="delivery.html">Delivery and payment</a>
+      <a href="returns.html">Returns and exchanges</a>
+      <a href="faq.html">Questions and answers</a>
+    </nav>
+    <nav aria-label="About">
+      <h2>About</h2>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <p class="credit">Photos from <a href="https://www.pexels.com">Pexels</a></p>
+  </footer>
+
+  <template id="card">
+    <li>
+      <a class="card">
+        <img loading="lazy" width="1000" height="1500">
+        <span class="name"></span>
+        <span class="price"></span>
+      </a>
+    </li>
+  </template>
+</body>
+</html>

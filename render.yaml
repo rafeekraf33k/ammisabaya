@@ -1,10 +1,14 @@
 # Tells Render how to publish the store at ammisabaya.onrender.com.
-# Only the files named in buildCommand are published, so add any new file there.
 services:
   - type: web
     runtime: static
     name: ammisabaya
     branch: claude/youthful-dirac-8q0fpb
-    buildCommand: mkdir -p public && cp -r index.html style.css app.js order.js products.js fonts images public/
+    buildCommand: node build.js
     staticPublishPath: public
     autoDeployTrigger: commit
+    routes:
+      # Any address that does not exist shows our own "page not found" page.
+      - type: rewrite
+        source: /*
+        destination: /404.html

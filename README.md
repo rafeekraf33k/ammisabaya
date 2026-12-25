@@ -1,11 +1,20 @@
 # Ammi's Abaya
 
-An abaya shop that takes orders on WhatsApp. Customers add abayas to a bag and fill in their name, phone number and address, and WhatsApp opens with the whole order written out to your number. You receive it when they press send.
+An online abaya shop that takes orders on WhatsApp. Customers fill a bag and enter their name, phone number and address, and WhatsApp opens with the whole order written out to your number. You receive it when they press send.
 
-The store is live at https://ammisabaya.onrender.com. Render builds it from the `claude/youthful-dirac-8q0fpb` branch using the settings in `render.yaml`.
+The shop is live at https://ammisabaya.onrender.com. Render builds it from the `claude/youthful-dirac-8q0fpb` branch using the settings in `render.yaml`.
 
-Open `index.html` in a browser to see it on your computer. There is nothing to install or build.
+## Adding abayas
 
-Your WhatsApp number, currency, sizes, prices and abayas are all in `products.js`. The prices and Pexels stock photos there are examples: replace them with your own. Photos go in the `images` folder.
+Open https://ammisabaya.onrender.com/upload.html and follow the steps to connect your phone or computer once. After that you can add, change and remove abayas there. Changes show in the shop within about 5 minutes.
 
-Check the bag and the order message with `node order.test.js`.
+The prices, sizes and photos that came with the shop are examples. The photos are free stock photos from Pexels, so replace them with your own abayas.
+
+## Changing the website
+
+- `site/settings.js`: your WhatsApp number, currency, sizes and styles
+- `pages/`: the text of each page
+- `layout.html`: the header and footer
+- `site/`: the design, scripts, photos and the list of abayas
+
+Build the website into `public/` with `node build.js`. It stops if a link or photo is missing. Check the bag and the order message with `node test.js`.

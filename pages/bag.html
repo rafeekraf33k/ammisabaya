@@ -1,0 +1,57 @@
+<!-- Your bag | Check your bag and send your order on WhatsApp. -->
+<section class="bag">
+  <h1 id="title" tabindex="-1">Your bag</h1>
+  <p id="message" role="status"></p>
+
+  <div id="empty" hidden>
+    <a class="button" href="shop.html">See all abayas</a>
+  </div>
+
+  <form id="checkout" hidden>
+    <div>
+      <ul id="items"></ul>
+      <p class="total">Total <output id="total"></output></p>
+      <a href="shop.html">Add another abaya</a>
+    </div>
+    <div>
+      <h2>Your details</h2>
+      <label>Your name
+        <input name="name" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Enter your name" required>
+      </label>
+      <label>Phone number
+        <input name="phone" type="tel" autocomplete="tel" maxlength="25" pattern="\+?[0-9٠-٩ \(\)\-]{7,24}" title="Numbers only, for example +971 50 123 4567" required>
+      </label>
+      <label>Delivery address
+        <textarea name="address" autocomplete="street-address" rows="2" maxlength="300" required></textarea>
+      </label>
+      <label>Note (optional)
+        <input name="note" maxlength="200">
+      </label>
+      <button class="button">Order on WhatsApp</button>
+      <p class="small">Your details go into the WhatsApp message. This website does not keep them.</p>
+    </div>
+  </form>
+
+  <div id="sent" tabindex="-1" hidden>
+    <p><strong>Press send in WhatsApp to finish your order.</strong> We only receive it once you do.</p>
+    <a class="button" id="sent-link" href="{{chat}}" target="_blank">Open WhatsApp again</a>
+    <button class="plain" type="button" id="sent-done">I've sent it, empty my bag</button>
+    <button class="plain" type="button" id="sent-back">Change my order</button>
+  </div>
+</section>
+
+<template id="row">
+  <li>
+    <a><img alt="" width="1000" height="1500"></a>
+    <div>
+      <a class="name"></a>
+      <p class="size"></p>
+      <label>Quantity
+        <input type="number" min="1" required inputmode="numeric">
+      </label>
+      <button class="plain" type="button">Remove</button>
+    </div>
+    <p class="price"></p>
+  </li>
+</template>
+<script type="module" src="bag.js"></script>

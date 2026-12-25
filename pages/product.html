@@ -1,0 +1,43 @@
+<!-- Abaya | Photos, price and sizes. Add it to your bag and order on WhatsApp. -->
+<div class="product" id="product" hidden>
+  <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="Photos"></div>
+  <div class="details">
+    <h1 id="name"></h1>
+    <p id="price" class="price"></p>
+    <p id="description"></p>
+    <form id="add">
+      <fieldset>
+        <legend>Size (shoulder to hem, in inches)</legend>
+        <div class="options" id="sizes"></div>
+      </fieldset>
+      <label>Quantity
+        <input name="quantity" type="number" min="1" value="1" required inputmode="numeric">
+      </label>
+      <button class="button">Add to bag</button>
+    </form>
+    <p id="added" role="status"></p>
+    <p id="added-links" hidden><a class="button dark" href="bag.html">Go to your bag</a> <a href="shop.html">Keep shopping</a></p>
+    <ul class="links">
+      <li><a id="ask" href="{{chat}}" target="_blank">Ask about this abaya on WhatsApp</a></li>
+      <li><a href="size-guide.html">Find your size</a></li>
+      <li><a href="delivery.html">Delivery and payment</a></li>
+      <li><a href="returns.html">Returns and exchanges</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="line" id="related" hidden>
+  <h2>You may also like</h2>
+  <ul class="grid four" id="related-list"></ul>
+</section>
+
+<section id="missing" hidden>
+  <h1>This abaya is no longer in the shop</h1>
+  <p>It may have sold out, or the link may be mistyped.</p>
+  <a class="button" href="shop.html">See all abayas</a>
+</section>
+
+<template id="size">
+  <label><input type="radio" name="size" required><span></span></label>
+</template>
+<script type="module" src="product.js"></script>

@@ -1,0 +1,24 @@
+<!-- All abayas | Black, coloured, open, embellished and everyday abayas. Choose your size and order on WhatsApp. -->
+<section class="shop">
+  <h1 id="title">All abayas</h1>
+  <div class="filters">
+    <nav id="styles" aria-label="Styles">
+      <a href="shop.html">All</a>
+      {{collections}}
+    </nav>
+    <label>Sort by
+      <select id="sort">
+        <option value="new">Newest</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+      </select>
+    </label>
+  </div>
+  <p id="count" role="status"></p>
+  <ul class="grid" id="grid"></ul>
+  <div id="nothing" hidden>
+    <p>Try a different word, such as “navy” or “beaded”, or look through everything.</p>
+    <a class="button" href="shop.html">See all abayas</a>
+  </div>
+</section>
+<script type="module" src="shop.js"></script>

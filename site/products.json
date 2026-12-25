@@ -1,0 +1,408 @@
+[
+  {
+    "id": "navy-silver",
+    "name": "Navy abaya, silver embroidery",
+    "price": 340,
+    "description": "Deep navy abaya with silver floral embroidery down the sleeves and around the wide cuffs.",
+    "collections": [
+      "Coloured",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "navy-silver-1.webp",
+      "navy-silver-2.webp",
+      "navy-silver-3.webp",
+      "navy-silver-4.webp"
+    ]
+  },
+  {
+    "id": "lilac-cuffs",
+    "name": "Lilac abaya, embroidered cuffs",
+    "price": 350,
+    "description": "Pale lilac abaya with a loose, flowing shape and geometric embroidery on both cuffs.",
+    "collections": [
+      "Coloured",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "lilac-cuffs-1.webp",
+      "lilac-cuffs-2.webp"
+    ]
+  },
+  {
+    "id": "green-embroidery",
+    "name": "Green abaya, white embroidery",
+    "price": 380,
+    "description": "Emerald green abaya with white leaf embroidery across the front and crossed bands at the cuffs.",
+    "collections": [
+      "Coloured",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "green-embroidery-1.webp",
+      "green-embroidery-2.webp"
+    ]
+  },
+  {
+    "id": "white-tied",
+    "name": "White abaya, tied waist",
+    "price": 290,
+    "description": "Plain white abaya that wraps at the front and ties at the waist, with a full skirt.",
+    "collections": [
+      "Coloured",
+      "Everyday"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "white-tied-1.webp",
+      "white-tied-2.webp",
+      "white-tied-3.webp",
+      "white-tied-4.webp"
+    ]
+  },
+  {
+    "id": "black-gold-lace",
+    "name": "Black abaya, gold lace cuffs",
+    "price": 390,
+    "description": "Black abaya with a soft shine, finished with wide gold lace at the cuffs and hem.",
+    "collections": [
+      "Black",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-gold-lace-1.webp",
+      "black-gold-lace-2.webp",
+      "black-gold-lace-3.webp"
+    ]
+  },
+  {
+    "id": "navy-teal-cuffs",
+    "name": "Navy abaya, teal cuffs",
+    "price": 320,
+    "description": "Navy abaya with teal geometric embroidery on wide cuffs.",
+    "collections": [
+      "Coloured",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "navy-teal-cuffs-1.webp",
+      "navy-teal-cuffs-2.webp",
+      "navy-teal-cuffs-3.webp",
+      "navy-teal-cuffs-4.webp"
+    ]
+  },
+  {
+    "id": "black-bronze",
+    "name": "Black open abaya, bronze border",
+    "price": 350,
+    "description": "Black open abaya with a shining bronze border down the front and inside the sleeves.",
+    "collections": [
+      "Black",
+      "Open"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-bronze-1.webp",
+      "black-bronze-2.webp",
+      "black-bronze-3.webp",
+      "black-bronze-4.webp"
+    ]
+  },
+  {
+    "id": "plain-navy",
+    "name": "Plain navy abaya",
+    "price": 230,
+    "description": "Simple, loose navy abaya with no decoration.",
+    "collections": [
+      "Coloured",
+      "Everyday"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "plain-navy-1.webp",
+      "plain-navy-2.webp"
+    ]
+  },
+  {
+    "id": "taupe-gold",
+    "name": "Taupe abaya, gold flowers",
+    "price": 380,
+    "description": "Taupe abaya with gold and black floral embroidery across the shoulders and cuffs.",
+    "collections": [
+      "Coloured",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "taupe-gold-1.webp",
+      "taupe-gold-2.webp",
+      "taupe-gold-3.webp",
+      "taupe-gold-4.webp"
+    ]
+  },
+  {
+    "id": "black-ivory",
+    "name": "Black open abaya, ivory border",
+    "price": 350,
+    "description": "Glossy black open abaya with a wide ivory border, gathered cuffs and beading at the hem.",
+    "collections": [
+      "Black",
+      "Open",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-ivory-1.webp",
+      "black-ivory-2.webp",
+      "black-ivory-3.webp",
+      "black-ivory-4.webp"
+    ]
+  },
+  {
+    "id": "midnight-beaded",
+    "name": "Midnight abaya, beaded front",
+    "price": 420,
+    "description": "Midnight blue open abaya with a soft shine and clusters of beading down one side.",
+    "collections": [
+      "Coloured",
+      "Open",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "midnight-beaded-1.webp",
+      "midnight-beaded-2.webp",
+      "midnight-beaded-3.webp",
+      "midnight-beaded-4.webp"
+    ]
+  },
+  {
+    "id": "black-teal-circles",
+    "name": "Black open abaya, teal circles",
+    "price": 360,
+    "description": "Black open abaya with a shimmering pattern of teal circles.",
+    "collections": [
+      "Black",
+      "Open"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-teal-circles-1.webp"
+    ]
+  },
+  {
+    "id": "black-lace",
+    "name": "Black lace abaya",
+    "price": 360,
+    "description": "Light black abaya with lace at the neckline, down the front, along the sleeves and around the hem.",
+    "collections": [
+      "Black",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-lace-1.webp",
+      "black-lace-2.webp",
+      "black-lace-3.webp",
+      "black-lace-4.webp"
+    ]
+  },
+  {
+    "id": "black-fringed",
+    "name": "Black fringed abaya",
+    "price": 370,
+    "description": "Long, sheer open abaya in black with a fringed texture all over.",
+    "collections": [
+      "Black",
+      "Open"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-fringed-1.webp",
+      "black-fringed-2.webp",
+      "black-fringed-3.webp",
+      "black-fringed-4.webp"
+    ]
+  },
+  {
+    "id": "black-beaded",
+    "name": "Black open abaya, beaded edge",
+    "price": 330,
+    "description": "Black open abaya with a line of beading down the front and around the sleeves.",
+    "collections": [
+      "Black",
+      "Open",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-beaded-1.webp",
+      "black-beaded-2.webp",
+      "black-beaded-3.webp"
+    ]
+  },
+  {
+    "id": "black-beaded-cuffs",
+    "name": "Black open abaya, beaded cuffs",
+    "price": 310,
+    "description": "Black open abaya with small beads along the front, the cuffs and down the back.",
+    "collections": [
+      "Black",
+      "Open",
+      "Embellished"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-beaded-cuffs-1.webp",
+      "black-beaded-cuffs-2.webp",
+      "black-beaded-cuffs-3.webp",
+      "black-beaded-cuffs-4.webp"
+    ]
+  },
+  {
+    "id": "black-sheer-hem",
+    "name": "Black abaya, sheer hem",
+    "price": 310,
+    "description": "Black abaya with full sleeves and sheer, scalloped panels that move as you walk.",
+    "collections": [
+      "Black",
+      "Everyday"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "black-sheer-hem-1.webp",
+      "black-sheer-hem-2.webp",
+      "black-sheer-hem-3.webp",
+      "black-sheer-hem-4.webp"
+    ]
+  },
+  {
+    "id": "plain-black",
+    "name": "Plain black abaya",
+    "price": 220,
+    "description": "Simple, loose black abaya with wide sleeves and no decoration.",
+    "collections": [
+      "Black",
+      "Everyday"
+    ],
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "images": [
+      "plain-black-1.webp",
+      "plain-black-2.webp",
+      "plain-black-3.webp"
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+<!-- Upload page | Add, change and remove the abayas in the shop. -->
+<section class="page">
+  <h1>Upload your abayas</h1>
+  <p id="message" role="status"></p>
+
+  <form id="connect" class="text" hidden>
+    <h2>Connect this device to your shop</h2>
+    <p>You only do this once. The key lets this page save abayas to your shop, and keeps everyone else out.</p>
+    <ol>
+      <li><a id="make-key" href="https://github.com/settings/personal-access-tokens/new" target="_blank">Open this page on GitHub</a> and sign in.</li>
+      <li>Under “Repository access”, choose “Only select repositories”, then pick <strong id="repository"></strong>.</li>
+      <li>Press “Generate token” and copy the key it shows you.</li>
+      <li>Paste the key here.</li>
+    </ol>
+    <label>Key
+      <input name="key" type="password" autocomplete="off" required>
+    </label>
+    <button class="button">Connect</button>
+    <p class="small">The key is saved in this browser only. Do not send it to anyone, and only connect your own phone or computer.</p>
+  </form>
+
+  <div id="manage" hidden>
+    <form id="abaya">
+      <fieldset id="fields">
+        <h2 id="form-title">Add an abaya</h2>
+        <label>Photos <span id="photos-hint">(the first one is the main photo)</span>
+          <input name="photos" type="file" accept="image/*" multiple required>
+        </label>
+        <div class="previews" id="previews"></div>
+        <label>Name
+          <input name="name" maxlength="60" pattern=".*\S.*" title="Enter a name" required>
+        </label>
+        <label><span id="price-label">Price</span>
+          <input name="price" type="number" min="1" step="any" inputmode="decimal" required>
+        </label>
+        <label>Description
+          <textarea name="description" rows="3" maxlength="400" required></textarea>
+        </label>
+        <fieldset>
+          <legend>Styles</legend>
+          <div class="options" id="collections"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Sizes in stock (untick them all to show “Sold out”)</legend>
+          <div class="options" id="sizes"></div>
+        </fieldset>
+        <button class="button" id="save">Publish abaya</button>
+        <button class="plain" type="button" id="cancel" hidden>Cancel changes</button>
+      </fieldset>
+    </form>
+
+    <h2>Your abayas</h2>
+    <ul id="list"></ul>
+    <button class="plain" type="button" id="forget">Disconnect this device</button>
+  </div>
+</section>
+
+<template id="option">
+  <label><input type="checkbox"><span></span></label>
+</template>
+<template id="row">
+  <li>
+    <img alt="" width="1000" height="1500" loading="lazy">
+    <div>
+      <p class="name"></p>
+      <p class="price"></p>
+    </div>
+    <button class="plain" type="button">Edit</button>
+    <button class="plain" type="button">Remove</button>
+  </li>
+</template>
+<script type="module" src="upload.js"></script>
