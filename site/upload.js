@@ -49,8 +49,8 @@ async function publish(message, change, photos = []) {
       await github(`git/refs/heads/${SHOP.branch}`, { method: "PATCH", body: { sha: commit.sha } });
       return products;
     } catch (error) {
-      // 422: something else was saved in the meantime. Start again from the newest list.
-      if (error.status !== 422 || attempt === 3) throw error;
+      // Something else was saved in the meantime. Start again from the newest list.
+      if (![409, 422].includes(error.status) || attempt === 3) throw error;
     }
   }
 }
