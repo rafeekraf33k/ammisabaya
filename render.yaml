@@ -1,4 +1,5 @@
 # Tells Render how to publish the store at ammisabaya.onrender.com.
+# Only the files named in buildCommand are published, so add any new file there.
 services:
   - type: web
     runtime: static
